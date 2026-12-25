@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import AOS from 'aos';
 import { Layout } from './components/Layout';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -8,6 +8,12 @@ import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
+import { LEGACY_REDIRECTS, ROUTES } from './data/seoConfig';
+
+function LegacyRedirect({ to }: { to: string }) {
+  const { search } = useLocation();
+  return <Navigate to={`${to}${search}`} replace />;
+}
 
 export default function App() {
   useEffect(() => {
@@ -25,12 +31,22 @@ export default function App() {
       <ScrollToTop />
       <Layout>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path={ROUTES.home} element={<HomePage />} />
+          <Route path={ROUTES.about} element={<AboutPage />} />
+          <Route path={ROUTES.services} element={<ServicesPage />} />
+          <Route path={ROUTES.gallery} element={<GalleryPage />} />
+          <Route path={ROUTES.contact} element={<ContactPage />} />
+
+          {/* Clean client-side redirects from legacy short slugs preserving query params */}
+          {LEGACY_REDIRECTS.map((r) => (
+            <Route
+              key={r.from}
+              path={r.from}
+              element={<LegacyRedirect to={r.to} />}
+            />
+          ))}
+
+          <Route path="*" element={<Navigate to={ROUTES.home} replace />} />
         </Routes>
       </Layout>
     </BrowserRouter>

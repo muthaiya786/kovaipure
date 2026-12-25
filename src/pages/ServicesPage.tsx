@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Clock, RefreshCw } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SafeImage } from '../components/SafeImage';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PAGE_SEO, ROUTES } from '../data/seoConfig';
 import { PRICING_TABLE, SERVICES, type ServiceCategory } from '../data/siteData';
 
 const FILTERS: { id: ServiceCategory; label: string }[] = [
@@ -13,10 +16,41 @@ const FILTERS: { id: ServiceCategory; label: string }[] = [
 ];
 
 export function ServicesPage() {
+  const seo = PAGE_SEO.services;
   useDocumentMeta({
-    title: 'Deep Cleaning Services & Prices in Coimbatore | Kovai Pure',
-    description:
-      'Compare transparent rates for 1BHK, 2BHK, 3BHK full home cleaning, kitchen degreasing, bathroom descaling, sofa steam extraction, and office cleaning in Coimbatore.',
+    title: seo.title,
+    description: seo.description,
+    canonicalPath: seo.path,
+    keywords: [seo.primaryKeyword, ...seo.secondaryKeywords],
+    ogImage: seo.ogImage,
+    breadcrumbs: [
+      { name: 'Home', path: ROUTES.home },
+      { name: seo.breadcrumbLabel, path: seo.path },
+    ],
+    pageSchema: {
+      '@type': 'ItemList',
+      name: 'Deep Cleaning Services in Coimbatore',
+      itemListElement: SERVICES.map((service, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Service',
+          name: `${service.name} in Coimbatore`,
+          description: service.summary,
+          areaServed: 'Coimbatore, Tamil Nadu',
+          provider: {
+            '@type': 'LocalBusiness',
+            name: 'Kovai Pure',
+          },
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'INR',
+            price: String(service.startingPrice),
+            availability: 'https://schema.org/InStock',
+          },
+        },
+      })),
+    },
   });
 
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>('all');
@@ -28,6 +62,7 @@ export function ServicesPage() {
 
   return (
     <>
+      <Breadcrumbs currentLabel={seo.breadcrumbLabel} />
       {/* Page Intro & Interactive Filter Bar */}
       <section className="border-b border-[#E1E6E2] bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-6">
@@ -136,7 +171,7 @@ export function ServicesPage() {
                   </div>
 
                   <Link
-                    to={`/contact?service=${encodeURIComponent(service.name)}`}
+                    to={`${ROUTES.contact}?service=${encodeURIComponent(service.name)}`}
                     className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md bg-[#0F5C4D] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#0B463B] whitespace-nowrap shrink-0"
                   >
                     Book This Service
@@ -212,6 +247,8 @@ export function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <SeoKeywordSection seo={seo} />
     </>
   );
 }

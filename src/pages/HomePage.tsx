@@ -4,6 +4,8 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SafeImage } from '../components/SafeImage';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
+import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PAGE_SEO, ROUTES } from '../data/seoConfig';
 import {
   BEFORE_AFTER_CASES,
   COIMBATORE_LOCALITIES,
@@ -15,10 +17,14 @@ import {
 } from '../data/siteData';
 
 export function HomePage() {
+  const seo = PAGE_SEO.home;
   useDocumentMeta({
-    title: 'Deep Cleaning Services in Coimbatore | Kovai Pure',
-    description:
-      'Eco-friendly home, kitchen, bathroom, sofa, and office deep cleaning in Coimbatore. Transparent pricing, trained crews, and 48-hour guarantee.',
+    title: seo.title,
+    description: seo.description,
+    canonicalPath: seo.path,
+    keywords: [seo.primaryKeyword, ...seo.secondaryKeywords],
+    ogImage: seo.ogImage,
+    breadcrumbs: [{ name: 'Home', path: ROUTES.home }],
   });
 
   const featuredHome = SERVICES[0];
@@ -43,14 +49,14 @@ export function HomePage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 <Link
-                  to="/contact"
+                  to={ROUTES.contact}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0F5C4D] px-6 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#0B463B] whitespace-nowrap shrink-0"
                 >
                   Book Deep Cleaning
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                 </Link>
                 <Link
-                  to="/services"
+                  to={ROUTES.services}
                   className="nav-link-underline text-sm font-medium text-[#121816] hover:text-[#0F5C4D] whitespace-nowrap shrink-0"
                 >
                   View Pricing & Services
@@ -122,7 +128,7 @@ export function HomePage() {
               </h2>
             </div>
             <Link
-              to="/services"
+              to={ROUTES.services}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F5C4D] hover:text-[#0B463B] whitespace-nowrap shrink-0"
             >
               See all 6 services & rates
@@ -169,7 +175,7 @@ export function HomePage() {
                 </div>
                 <div className="mt-6 pt-5 border-t border-[#E1E6E2]">
                   <Link
-                    to={`/contact?service=${encodeURIComponent(featuredHome.name)}`}
+                    to={`${ROUTES.contact}?service=${encodeURIComponent(featuredHome.name)}`}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F5C4D] hover:text-[#0B463B]"
                   >
                     Request full home estimate
@@ -209,7 +215,7 @@ export function HomePage() {
                       </p>
                     </div>
                     <Link
-                      to={`/contact?service=${encodeURIComponent(service.name)}`}
+                      to={`${ROUTES.contact}?service=${encodeURIComponent(service.name)}`}
                       className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#0F5C4D] hover:text-[#0B463B]"
                     >
                       Book service
@@ -249,7 +255,7 @@ export function HomePage() {
                     </p>
                   </div>
                   <Link
-                    to={`/contact?service=${encodeURIComponent(service.name)}`}
+                    to={`${ROUTES.contact}?service=${encodeURIComponent(service.name)}`}
                     className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#0F5C4D] hover:text-[#0B463B]"
                   >
                     Book service
@@ -279,7 +285,7 @@ export function HomePage() {
               </p>
             </div>
             <Link
-              to="/gallery"
+              to={ROUTES.gallery}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F5C4D] hover:text-[#0B463B] whitespace-nowrap shrink-0"
             >
               View full before & after gallery
@@ -427,7 +433,7 @@ export function HomePage() {
             </p>
           </div>
           <Link
-            to="/contact"
+            to={ROUTES.contact}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0F5C4D] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0B463B] whitespace-nowrap shrink-0"
           >
             Request Free Quote
@@ -435,6 +441,8 @@ export function HomePage() {
           </Link>
         </div>
       </section>
+
+      <SeoKeywordSection seo={seo} />
     </>
   );
 }

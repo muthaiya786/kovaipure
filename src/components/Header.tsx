@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { ROUTES } from '../data/seoConfig';
 
 const NAV_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Gallery', to: '/gallery' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Home', to: ROUTES.home },
+  { label: 'About', to: ROUTES.about },
+  { label: 'Services', to: ROUTES.services },
+  { label: 'Gallery', to: ROUTES.gallery },
+  { label: 'Contact', to: ROUTES.contact },
 ];
 
 export function Header() {
@@ -55,7 +56,7 @@ export function Header() {
         {/* Zone 3: Single Primary Action */}
         <div className="flex items-center gap-3 shrink-0">
           <Link
-            to="/contact"
+            to={ROUTES.contact}
             className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#0F5C4D] px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#0B463B] whitespace-nowrap shrink-0"
           >
             Book Cleaning
@@ -94,7 +95,7 @@ export function Header() {
             ))}
             <div className="pt-3 mt-2 border-t border-[#E1E6E2]">
               <Link
-                to="/contact"
+                to={ROUTES.contact}
                 className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F5C4D] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0B463B]"
               >
                 Book Cleaning

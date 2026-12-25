@@ -3,6 +3,9 @@ import type { FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PAGE_SEO, ROUTES } from '../data/seoConfig';
 import { BUSINESS_INFO, COIMBATORE_LOCALITIES, SERVICES } from '../data/siteData';
 
 const HOME_BASES = [
@@ -35,10 +38,30 @@ interface SubmissionResult {
 }
 
 export function ContactPage() {
+  const seo = PAGE_SEO.contact;
   useDocumentMeta({
-    title: 'Book Deep Cleaning Services in Coimbatore | Contact Kovai Pure',
-    description:
-      'Get a transparent quote and schedule home, kitchen, bathroom, sofa, or office deep cleaning anywhere in Coimbatore. Call +91 422 254 0192 or book online.',
+    title: seo.title,
+    description: seo.description,
+    canonicalPath: seo.path,
+    keywords: [seo.primaryKeyword, ...seo.secondaryKeywords],
+    ogImage: seo.ogImage,
+    breadcrumbs: [
+      { name: 'Home', path: ROUTES.home },
+      { name: seo.breadcrumbLabel, path: seo.path },
+    ],
+    pageSchema: {
+      '@type': 'ContactPage',
+      name: seo.title,
+      description: seo.description,
+      inLanguage: 'en-IN',
+      mainEntity: {
+        '@type': 'ContactPoint',
+        telephone: BUSINESS_INFO.phoneDisplay,
+        contactType: 'reservations',
+        areaServed: 'Coimbatore, Tamil Nadu',
+        availableLanguage: ['English', 'Tamil'],
+      },
+    },
   });
 
   const [searchParams] = useSearchParams();
@@ -146,6 +169,7 @@ export function ContactPage() {
 
   return (
     <>
+      <Breadcrumbs currentLabel={seo.breadcrumbLabel} />
       {/* Header */}
       <section className="border-b border-[#E1E6E2] bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-6">
@@ -579,6 +603,8 @@ export function ContactPage() {
           </div>
         </div>
       </section>
+
+      <SeoKeywordSection seo={seo} />
     </>
   );
 }

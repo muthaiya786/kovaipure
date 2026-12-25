@@ -1,4 +1,25 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
 
 Sitemap: https://kovaipure.in/sitemap.xml
+Sitemap: https://kovaipure.in/sitemap-home.xml
+Sitemap: https://kovaipure.in/sitemap-about.xml
+Sitemap: https://kovaipure.in/sitemap-services.xml
+Sitemap: https://kovaipure.in/sitemap-gallery.xml
+Sitemap: https://kovaipure.in/sitemap-contact.xml

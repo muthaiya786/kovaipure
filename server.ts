@@ -22,6 +22,211 @@ interface InquiryRecord {
   createdAt: string;
 }
 
+interface SitemapPageEntry {
+  filename: string;
+  routePath: string;
+  priority: string;
+  changefreq: string;
+  images: { path: string; title: string }[];
+}
+
+const CANONICAL_ROUTES = {
+  home: '/',
+  about: '/about-deep-cleaning-company-coimbatore',
+  services: '/deep-cleaning-services-coimbatore',
+  gallery: '/deep-cleaning-before-after-gallery-coimbatore',
+  contact: '/book-deep-cleaning-coimbatore',
+} as const;
+
+const LEGACY_REDIRECTS: { from: string; to: string }[] = [
+  { from: '/about', to: CANONICAL_ROUTES.about },
+  { from: '/services', to: CANONICAL_ROUTES.services },
+  { from: '/gallery', to: CANONICAL_ROUTES.gallery },
+  { from: '/contact', to: CANONICAL_ROUTES.contact },
+];
+
+const SITEMAP_PAGES: SitemapPageEntry[] = [
+  {
+    filename: 'sitemap-home.xml',
+    routePath: CANONICAL_ROUTES.home,
+    priority: '1.0',
+    changefreq: 'weekly',
+    images: [
+      {
+        path: '/src/assets/images/hero_living_room_1797939715547.jpg',
+        title: 'Deep Cleaning Services in Coimbatore – Living Room',
+      },
+    ],
+  },
+  {
+    filename: 'sitemap-about.xml',
+    routePath: CANONICAL_ROUTES.about,
+    priority: '0.8',
+    changefreq: 'monthly',
+    images: [
+      {
+        path: '/src/assets/images/cleaning_equipment_team_1797939718239.jpg',
+        title: 'Eco-Friendly Deep Cleaning Equipment in Coimbatore',
+      },
+    ],
+  },
+  {
+    filename: 'sitemap-services.xml',
+    routePath: CANONICAL_ROUTES.services,
+    priority: '0.9',
+    changefreq: 'weekly',
+    images: [
+      {
+        path: '/src/assets/images/kitchen_after_real_1797940380356.jpg',
+        title: 'Modular Kitchen and Chimney Degreasing in Coimbatore',
+      },
+      {
+        path: '/src/assets/images/post_renovation_clean_1797939717674.jpg',
+        title: 'Post-Renovation and Move-In Deep Cleaning Coimbatore',
+      },
+    ],
+  },
+  {
+    filename: 'sitemap-gallery.xml',
+    routePath: CANONICAL_ROUTES.gallery,
+    priority: '0.8',
+    changefreq: 'weekly',
+    images: [
+      {
+        path: '/src/assets/images/kitchen_before_real_1797940380492.jpg',
+        title: 'Kitchen Deep Cleaning Before – RS Puram Coimbatore',
+      },
+      {
+        path: '/src/assets/images/kitchen_after_real_1797940380356.jpg',
+        title: 'Kitchen Deep Cleaning After – RS Puram Coimbatore',
+      },
+      {
+        path: '/src/assets/images/bath_split_before.jpg',
+        title: 'Bathroom Hard-Water Glass Before – Peelamedu Coimbatore',
+      },
+      {
+        path: '/src/assets/images/bath_split_after.jpg',
+        title: 'Bathroom Hard-Water Glass After – Peelamedu Coimbatore',
+      },
+      {
+        path: '/src/assets/images/sofa_before_real_1797940381823.jpg',
+        title: 'Sofa Steam Cleaning Before – Saibaba Colony Coimbatore',
+      },
+      {
+        path: '/src/assets/images/sofa_after_real_1797940381239.jpg',
+        title: 'Sofa Steam Cleaning After – Saibaba Colony Coimbatore',
+      },
+    ],
+  },
+  {
+    filename: 'sitemap-contact.xml',
+    routePath: CANONICAL_ROUTES.contact,
+    priority: '0.9',
+    changefreq: 'monthly',
+    images: [],
+  },
+];
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function resolveOrigin(req: Request): string {
+  const envUrl = process.env.APP_URL?.trim();
+  if (envUrl && /^https?:\/\//i.test(envUrl)) {
+    return envUrl.replace(/\/+$/, '');
+  }
+  const forwardedProto = req.headers['x-forwarded-proto'];
+  const proto =
+    typeof forwardedProto === 'string' && forwardedProto.length > 0
+      ? forwardedProto.split(',')[0].trim()
+      : req.protocol || 'https';
+  const host = req.get('host');
+  if (host) {
+    return `${proto}://${host}`;
+  }
+  return 'https://kovaipure.in';
+}
+
+function buildRobotsTxt(origin: string): string {
+  const sitemapLines = [
+    `Sitemap: ${origin}/sitemap.xml`,
+    ...SITEMAP_PAGES.map((page) => `Sitemap: ${origin}/${page.filename}`),
+  ];
+
+  return [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /api/',
+    '',
+    'User-agent: Googlebot',
+    'Allow: /',
+    '',
+    'User-agent: Bingbot',
+    'Allow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
+    'User-agent: GPTBot',
+    'Allow: /',
+    '',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    ...sitemapLines,
+    '',
+  ].join('\n');
+}
+
+function buildSitemapIndex(origin: string): string {
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const items = SITEMAP_PAGES.map(
+    (page) => `  <sitemap>
+    <loc>${escapeXml(`${origin}/${page.filename}`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </sitemap>`
+  ).join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${items}
+</sitemapindex>
+`;
+}
+
+function buildPageSitemap(origin: string, page: SitemapPageEntry): string {
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const hasImages = page.images.length > 0;
+  const imageNs = hasImages
+    ? '\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'
+    : '';
+  const imageNodes = page.images
+    .map(
+      (img) => `    <image:image>
+      <image:loc>${escapeXml(`${origin}${img.path}`)}</image:loc>
+      <image:title>${escapeXml(img.title)}</image:title>
+    </image:image>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${imageNs}>
+  <url>
+    <loc>${escapeXml(`${origin}${page.routePath}`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>${imageNodes ? `\n${imageNodes}` : ''}
+  </url>
+</urlset>
+`;
+}
+
 const DATA_DIR = path.resolve(__dirname, 'data');
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 
@@ -86,7 +291,49 @@ async function startServer() {
   const port = Number(process.env.PORT) || 3000;
   const isProd = process.env.NODE_ENV === 'production';
 
+  app.set('trust proxy', true);
   app.use(express.json({ limit: '100kb' }));
+
+  // Keep API endpoints out of search engine indexes
+  app.use('/api', (_req: Request, res: Response, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
+
+  // Dynamic robots.txt matching active origin for error-free indexing
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const origin = resolveOrigin(req);
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(buildRobotsTxt(origin));
+  });
+
+  // Dynamic XML Sitemap Index
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const origin = resolveOrigin(req);
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(buildSitemapIndex(origin));
+  });
+
+  // Dynamic Separate XML Sitemap per Page
+  for (const page of SITEMAP_PAGES) {
+    app.get(`/${page.filename}`, (req: Request, res: Response) => {
+      const origin = resolveOrigin(req);
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.send(buildPageSitemap(origin, page));
+    });
+  }
+
+  // Permanent 301 redirects from short legacy slugs to canonical keyword URLs
+  for (const redirect of LEGACY_REDIRECTS) {
+    app.get(redirect.from, (req: Request, res: Response) => {
+      const qIndex = req.originalUrl.indexOf('?');
+      const query = qIndex >= 0 ? req.originalUrl.slice(qIndex) : '';
+      res.redirect(301, `${redirect.to}${query}`);
+    });
+  }
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true, service: 'Kovai Pure API', city: 'Coimbatore' });
@@ -165,6 +412,7 @@ async function startServer() {
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
     app.get('*', (_req: Request, res: Response) => {
+      res.setHeader('X-Robots-Tag', 'index, follow');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

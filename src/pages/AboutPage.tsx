@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Leaf, ShieldCheck, Users } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SafeImage } from '../components/SafeImage';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PAGE_SEO, ROUTES } from '../data/seoConfig';
 import { COIMBATORE_LOCALITIES, IMAGES } from '../data/siteData';
 
 const MILESTONES = [
@@ -33,14 +36,28 @@ const PRINCIPLES = [
 ];
 
 export function AboutPage() {
+  const seo = PAGE_SEO.about;
   useDocumentMeta({
-    title: 'About Our Deep Cleaning Team in Coimbatore | Kovai Pure',
-    description:
-      'Learn about Kovai Pure’s trained cleaning staff, eco-friendly equipment, and specialized protocols for Coimbatore homes and offices.',
+    title: seo.title,
+    description: seo.description,
+    canonicalPath: seo.path,
+    keywords: [seo.primaryKeyword, ...seo.secondaryKeywords],
+    ogImage: seo.ogImage,
+    breadcrumbs: [
+      { name: 'Home', path: ROUTES.home },
+      { name: seo.breadcrumbLabel, path: seo.path },
+    ],
+    pageSchema: {
+      '@type': 'AboutPage',
+      name: seo.title,
+      description: seo.description,
+      inLanguage: 'en-IN',
+    },
   });
 
   return (
     <>
+      <Breadcrumbs currentLabel={seo.breadcrumbLabel} />
       {/* Editorial Header */}
       <section className="border-b border-[#E1E6E2] bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-6">
@@ -159,7 +176,7 @@ export function AboutPage() {
                 We also schedule weekend estate and villa visits toward Pollachi Road, Mettupalayam Road, and Neelambur upon advance notice.
               </p>
               <Link
-                to="/contact"
+                to={ROUTES.contact}
                 className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0F5C4D] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0B463B]"
               >
                 Check Slot Availability
@@ -179,6 +196,8 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      <SeoKeywordSection seo={seo} />
     </>
   );
 }

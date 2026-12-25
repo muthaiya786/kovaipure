@@ -4,6 +4,9 @@ import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SafeImage } from '../components/SafeImage';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PAGE_SEO, ROUTES } from '../data/seoConfig';
 import { BEFORE_AFTER_CASES, GALLERY_ITEMS, type GalleryCategory } from '../data/siteData';
 
 const GALLERY_FILTERS: { id: GalleryCategory; label: string }[] = [
@@ -15,10 +18,36 @@ const GALLERY_FILTERS: { id: GalleryCategory; label: string }[] = [
 ];
 
 export function GalleryPage() {
+  const seo = PAGE_SEO.gallery;
   useDocumentMeta({
-    title: 'Deep Cleaning Gallery & Results in Coimbatore | Kovai Pure',
-    description:
-      'Explore completed deep cleaning projects across RS Puram, Race Course, Peelamedu, Saibaba Colony, and Saravanampatti in Coimbatore.',
+    title: seo.title,
+    description: seo.description,
+    canonicalPath: seo.path,
+    keywords: [seo.primaryKeyword, ...seo.secondaryKeywords],
+    ogImage: seo.ogImage,
+    breadcrumbs: [
+      { name: 'Home', path: ROUTES.home },
+      { name: seo.breadcrumbLabel, path: seo.path },
+    ],
+    pageSchema: {
+      '@type': 'CollectionPage',
+      name: seo.title,
+      description: seo.description,
+      inLanguage: 'en-IN',
+      mainEntity: {
+        '@type': 'ImageGallery',
+        name: 'Coimbatore Before & After Deep Cleaning Photos',
+        associatedMedia: GALLERY_ITEMS.map((item) => ({
+          '@type': 'ImageObject',
+          name: `${item.title} – ${item.locality}`,
+          caption: item.alt,
+          contentUrl:
+            typeof window !== 'undefined'
+              ? `${window.location.origin}${item.image}`
+              : `https://kovaipure.in${item.image}`,
+        })),
+      },
+    },
   });
 
   const [category, setCategory] = useState<GalleryCategory>('all');
@@ -58,6 +87,7 @@ export function GalleryPage() {
 
   return (
     <>
+      <Breadcrumbs currentLabel={seo.breadcrumbLabel} />
       {/* Header & Filters */}
       <section className="border-b border-[#E1E6E2] bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-6">
@@ -186,7 +216,7 @@ export function GalleryPage() {
             </p>
           </div>
           <Link
-            to="/contact"
+            to={ROUTES.contact}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0F5C4D] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#0B463B] whitespace-nowrap shrink-0"
           >
             Schedule Your Clean
@@ -194,6 +224,8 @@ export function GalleryPage() {
           </Link>
         </div>
       </section>
+
+      <SeoKeywordSection seo={seo} />
 
       {/* Accessible Lightbox Modal */}
       {activeItem && selectedIndex !== null && (
@@ -287,7 +319,7 @@ export function GalleryPage() {
                 </div>
 
                 <Link
-                  to="/contact"
+                  to={ROUTES.contact}
                   className="text-sm font-medium text-[#0F5C4D] hover:text-[#0B463B] whitespace-nowrap"
                 >
                   Book similar

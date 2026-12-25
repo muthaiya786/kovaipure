@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BUSINESS_INFO, COIMBATORE_LOCALITIES, SERVICES } from '../data/siteData';
+import { ROUTES } from '../data/seoConfig';
 
 export function Footer() {
   return (
@@ -42,11 +43,11 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h2 className="font-display text-sm font-semibold text-[#121816]">Deep Cleaning Pages</h2>
             <ul className="mt-4 space-y-2.5 text-sm text-[#52605B]">
-              <li><Link to="/" className="hover:text-[#0F5C4D] transition-colors">Home</Link></li>
-              <li><Link to="/about" className="hover:text-[#0F5C4D] transition-colors">About Us</Link></li>
-              <li><Link to="/services" className="hover:text-[#0F5C4D] transition-colors">Services & Rates</Link></li>
-              <li><Link to="/gallery" className="hover:text-[#0F5C4D] transition-colors">Work Gallery</Link></li>
-              <li><Link to="/contact" className="hover:text-[#0F5C4D] transition-colors">Contact Us</Link></li>
+              <li><Link to={ROUTES.home} className="hover:text-[#0F5C4D] transition-colors">Home</Link></li>
+              <li><Link to={ROUTES.about} className="hover:text-[#0F5C4D] transition-colors">About Us</Link></li>
+              <li><Link to={ROUTES.services} className="hover:text-[#0F5C4D] transition-colors">Services & Rates</Link></li>
+              <li><Link to={ROUTES.gallery} className="hover:text-[#0F5C4D] transition-colors">Before & After Gallery</Link></li>
+              <li><Link to={ROUTES.contact} className="hover:text-[#0F5C4D] transition-colors">Book Deep Cleaning</Link></li>
             </ul>
           </div>
 
@@ -57,7 +58,7 @@ export function Footer() {
               {SERVICES.map((service) => (
                 <li key={service.id}>
                   <Link
-                    to={`/contact?service=${encodeURIComponent(service.name)}`}
+                    to={`${ROUTES.contact}?service=${encodeURIComponent(service.name)}`}
                     className="hover:text-[#0F5C4D] transition-colors"
                   >
                     {service.shortName}
@@ -83,7 +84,17 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-[#E1E6E2] pt-6 text-xs text-[#6D7B76] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {BUSINESS_INFO.name}. Deep Cleaning Services in Coimbatore, Tamil Nadu.</p>
-          <p>48-Hour Re-Clean Promise · Licensed Eco-Safe Agents</p>
+          <p className="flex flex-wrap items-center gap-2">
+            <span>48-Hour Re-Clean Promise</span>
+            <span aria-hidden="true">·</span>
+            <a href="/sitemap.xml" className="hover:text-[#0F5C4D] transition-colors">
+              XML Sitemap
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="/robots.txt" className="hover:text-[#0F5C4D] transition-colors">
+              Robots
+            </a>
+          </p>
         </div>
       </div>
     </footer>
