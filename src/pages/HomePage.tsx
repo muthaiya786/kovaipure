@@ -5,7 +5,13 @@ import { SafeImage } from '../components/SafeImage';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PageContentGuide } from '../components/PageContentGuide';
 import { PAGE_SEO, ROUTES } from '../data/seoConfig';
+import {
+  HOME_ADDITIONAL_FAQS,
+  HOME_EDITORIAL_GUIDE,
+  LOCAL_NEIGHBORHOOD_INSIGHTS,
+} from '../data/seoContentData';
 import {
   BEFORE_AFTER_CASES,
   COIMBATORE_LOCALITIES,
@@ -376,8 +382,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Local GEO Service Area Band */}
-      <section className="border-y border-[#E1E6E2] bg-[#EFF2F0] py-14">
+      {/* Local GEO Service Area & Neighborhood Cleaning Needs */}
+      <section className="border-y border-[#E1E6E2] bg-[#EFF2F0] py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
@@ -398,11 +404,36 @@ export function HomePage() {
               </p>
             </div>
           </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 border-t border-[#CBD3CE] pt-10 md:grid-cols-2 lg:grid-cols-4">
+            {LOCAL_NEIGHBORHOOD_INSIGHTS.map((item) => (
+              <article
+                key={item.area}
+                data-aos="fade-up"
+                className="flex flex-col justify-between rounded-lg border border-[#E1E6E2] bg-white p-5"
+              >
+                <div>
+                  <h3 className="font-display text-base font-semibold text-[#121816]">
+                    {item.area}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#6D7B76]">{item.propertyType}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#52605B]">
+                    {item.commonChallenge}
+                  </p>
+                </div>
+                <p className="mt-4 border-t border-[#E1E6E2] pt-3 text-xs font-medium leading-relaxed text-[#0F5C4D]">
+                  {item.recommendedSolution}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
+      <PageContentGuide guide={HOME_EDITORIAL_GUIDE} />
+
       {/* AEO Direct Answers FAQ Section */}
-      <section className="py-16 lg:py-24">
+      <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div data-aos="fade-up" className="lg:col-span-4">
@@ -411,11 +442,11 @@ export function HomePage() {
                 Deep Cleaning FAQs for Coimbatore Homes & Offices
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#52605B]">
-                Straightforward details on pricing, crew time, safe chemical usage, and hard-water treatment.
+                Straightforward details on pricing, crew time, safe chemical usage, hard-water treatment, GST billing, and weekend scheduling.
               </p>
             </div>
             <div data-aos="fade-up" className="lg:col-span-8">
-              <FaqAccordion items={FAQS} />
+              <FaqAccordion items={[...FAQS, ...HOME_ADDITIONAL_FAQS]} />
             </div>
           </div>
         </div>

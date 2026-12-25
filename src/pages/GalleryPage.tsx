@@ -6,7 +6,9 @@ import { SafeImage } from '../components/SafeImage';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PageContentGuide } from '../components/PageContentGuide';
 import { DEFAULT_SITE_ORIGIN, PAGE_SEO, ROUTES } from '../data/seoConfig';
+import { GALLERY_EDITORIAL_GUIDE } from '../data/seoContentData';
 import { BEFORE_AFTER_CASES, GALLERY_ITEMS, type GalleryCategory } from '../data/siteData';
 
 const GALLERY_FILTERS: { id: GalleryCategory; label: string }[] = [
@@ -221,6 +223,8 @@ export function GalleryPage() {
           </Link>
         </div>
       </section>
+
+      <PageContentGuide guide={GALLERY_EDITORIAL_GUIDE} />
 
       <SeoKeywordSection seo={seo} />
 

@@ -4,7 +4,12 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SafeImage } from '../components/SafeImage';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PageContentGuide } from '../components/PageContentGuide';
 import { PAGE_SEO, ROUTES } from '../data/seoConfig';
+import {
+  ABOUT_EDITORIAL_GUIDE,
+  PRODUCTS_AND_MACHINES,
+} from '../data/seoContentData';
 import { COIMBATORE_LOCALITIES, IMAGES } from '../data/siteData';
 
 const MILESTONES = [
@@ -196,6 +201,47 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Cleaning Products & Equipment Breakdown */}
+      <section className="border-t border-[#E1E6E2] bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <div data-aos="fade-up" className="max-w-2xl">
+            <p className="text-sm font-medium text-[#0F5C4D]">Our Products & Machines</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-[#121816]">
+              Deep Cleaning Machines & Eco-Safe Products We Use
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#52605B] sm:text-base">
+              Every Coimbatore home receives calibrated industrial machinery matched with biodegradable, surface-specific agents designed for vitrified tiles, Italian marble, modular chimneys, borewell-scaled glass, and upholstery fabrics.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {PRODUCTS_AND_MACHINES.map((prod, idx) => (
+              <article
+                key={prod.name}
+                data-aos="fade-up"
+                data-aos-delay={(idx % 3) * 60}
+                className="flex flex-col justify-between rounded-lg border border-[#E1E6E2] bg-[#F7F8F7] p-6"
+              >
+                <div>
+                  <p className="text-xs font-medium text-[#0F5C4D]">{prod.category}</p>
+                  <h3 className="mt-2 font-display text-lg font-semibold text-[#121816]">
+                    {prod.name}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#52605B]">
+                    {prod.purpose}
+                  </p>
+                </div>
+                <p className="mt-4 border-t border-[#E1E6E2] pt-3 text-xs text-[#6D7B76]">
+                  {prod.safetyNote}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <PageContentGuide guide={ABOUT_EDITORIAL_GUIDE} />
 
       <SeoKeywordSection seo={seo} />
     </>

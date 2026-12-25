@@ -5,7 +5,9 @@ import { CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PageContentGuide } from '../components/PageContentGuide';
 import { PAGE_SEO, ROUTES } from '../data/seoConfig';
+import { CONTACT_EDITORIAL_GUIDE } from '../data/seoContentData';
 import { BUSINESS_INFO, COIMBATORE_LOCALITIES, SERVICES } from '../data/siteData';
 
 const HOME_BASES = [
@@ -603,6 +605,8 @@ export function ContactPage() {
           </div>
         </div>
       </section>
+
+      <PageContentGuide guide={CONTACT_EDITORIAL_GUIDE} ctaTo={ROUTES.services} />
 
       <SeoKeywordSection seo={seo} />
     </>

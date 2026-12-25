@@ -15,7 +15,7 @@ export const STATIC_PAGES = [
     description:
       'Eco-friendly home, kitchen, bathroom, sofa & office deep cleaning services in Coimbatore. Transparent pricing, trained staff, and 48-hour guarantee.',
     keywords:
-      'deep cleaning services in Coimbatore, home deep cleaning Coimbatore, full house cleaning services RS Puram, villa deep cleaning Race Course, eco-friendly cleaners Peelamedu, professional housekeeping Coimbatore, apartment deep cleaning Saibaba Colony, deep cleaning near me Coimbatore, house sanitization services Coimbatore, affordable deep cleaning Coimbatore',
+      'deep cleaning services in Coimbatore, home deep cleaning Coimbatore, full house cleaning services RS Puram, villa deep cleaning Race Course, eco-friendly cleaners Peelamedu, professional housekeeping Coimbatore, apartment deep cleaning Saibaba Colony, deep cleaning near me Coimbatore, house sanitization services Coimbatore, affordable deep cleaning Coimbatore, borewell hard water stain removal Coimbatore, red soil dust cleaning homes Coimbatore, HEPA vacuum home cleaning Tamil Nadu',
     ogImage: '/src/assets/images/hero_living_room_1797939715547.jpg',
     h1: 'Deep Cleaning Services in Coimbatore',
     lead:
@@ -32,6 +32,14 @@ export const STATIC_PAGES = [
       {
         heading: 'Local Deep Cleaning Service Areas in Coimbatore',
         text: 'RS Puram · Race Course · Peelamedu · Saibaba Colony · Gandhipuram · Saravanampatti · Singanallur · Vadavalli · Avinashi Road · Ramanathapuram · Hopes College · Thudiyalur · Kuniyamuthur · Kovaipudur.',
+      },
+      {
+        heading: 'Why Coimbatore Homes Need Periodic Machine-Assisted Deep Cleaning',
+        text: 'Seasonal winds bring fine red-soil particulate dust into sliding UPVC window tracks and mattresses, mixed Siruvani and borewell water leaves chalky calcium deposits on shower glass and chrome fittings, and daily South Indian cooking coats chimney baffle filters in stubborn grease. Periodic HEPA-13 extraction, organic descaling, and citrus steam degreasing protect indoor finishes safely.',
+      },
+      {
+        heading: 'Comparing Deep Cleaning Options in Coimbatore',
+        text: 'Unlike daily maids or unverified gig apps that rely on harsh bleach or basic mops, Kovai Pure deploys salaried, background-verified Coimbatore crews with single-disc rotary scrubbers, pressurized dry-vapor steamers, low-VOC products, locked upfront INR pricing, and a 48-hour free re-clean guarantee.',
       },
     ],
     images: [
@@ -54,7 +62,7 @@ export const STATIC_PAGES = [
     description:
       'Meet Kovai Pure, a trusted deep cleaning company in Coimbatore with background-verified staff, HEPA-13 vacuums, and eco-friendly cleaning agents.',
     keywords:
-      'best deep cleaning company in Coimbatore, verified cleaning crew Coimbatore, eco-friendly house cleaning company RS Puram, HEPA-13 home sanitization Coimbatore, non-toxic deep cleaning agents, salaried housekeeping professionals Tamil Nadu, trusted cleaning agency Coimbatore, local deep cleaning specialists RS Puram, safe cleaning for kids and pets Coimbatore',
+      'best deep cleaning company in Coimbatore, verified cleaning crew Coimbatore, eco-friendly house cleaning company RS Puram, HEPA-13 home sanitization Coimbatore, non-toxic deep cleaning agents, salaried housekeeping professionals Tamil Nadu, trusted cleaning agency Coimbatore, local deep cleaning specialists RS Puram, safe cleaning for kids and pets Coimbatore, single disc rotary floor scrubber cleaning, pressurized dry vapor steam sanitization, color coded microfiber cleaning protocol, plant based citrus kitchen degreaser',
     ogImage: '/src/assets/images/cleaning_equipment_team_1797939718239.jpg',
     h1: 'About Our Deep Cleaning Services in Coimbatore',
     lead:
@@ -67,6 +75,14 @@ export const STATIC_PAGES = [
       {
         heading: 'Our Deep Cleaning Quality & Safety Standards',
         text: '1,400+ homes and villas cleaned across Coimbatore with 24 background-verified salaried specialists and a 48-hour free re-clean promise.',
+      },
+      {
+        heading: 'Deep Cleaning Machines & Eco-Safe Products We Use',
+        text: 'HEPA-13 Multi-Stage Dry & Wet Vacuum, Single-Disc Rotary Floor Scrubber, Pressurized Dry-Vapor Steam Cleaner, Low-Moisture Hot Water Extractor, Plant-Based Citrus Degreaser, and Organic Non-Corrosive Descaler calibrated for vitrified tiles, Italian marble, modular chimneys, and fabric upholstery.',
+      },
+      {
+        heading: 'Safe Cleaning Chemistry for Children, Elders & Indoor Pets',
+        text: 'Zero hydrochloric acid or pungent ammonia fumes, freshly laundered 4-color microfiber cross-contamination control, and trained Tamil- and English-speaking salaried technicians based in Coimbatore.',
       },
     ],
     images: [
@@ -89,7 +105,7 @@ export const STATIC_PAGES = [
     description:
       'Compare transparent prices for 1BHK–4BHK home deep cleaning, kitchen chimney degreasing, bathroom descaling, sofa steam & office cleaning in Coimbatore.',
     keywords:
-      'house and office deep cleaning services Coimbatore, 2BHK deep cleaning cost Coimbatore, 1BHK house cleaning price Coimbatore, 3BHK villa deep cleaning rates Coimbatore, modular kitchen chimney cleaning Coimbatore, bathroom descaling services Peelamedu, sofa steam cleaning price Coimbatore, mattress sanitization Coimbatore, post-renovation cleaning Saravanampatti, move-in cleaning services Coimbatore, commercial office cleaning Avinashi Road',
+      'house and office deep cleaning services Coimbatore, 2BHK deep cleaning cost Coimbatore, 1BHK house cleaning price Coimbatore, 3BHK villa deep cleaning rates Coimbatore, modular kitchen chimney cleaning Coimbatore, bathroom descaling services Peelamedu, sofa steam cleaning price Coimbatore, mattress sanitization Coimbatore, post-renovation cleaning Saravanampatti, move-in cleaning services Coimbatore, commercial office cleaning Avinashi Road, GST office sanitization Coimbatore, occupied vs empty house cleaning price, deep cleaning vs regular housekeeping',
     ogImage: '/src/assets/images/kitchen_after_real_1797940380356.jpg',
     h1: 'Deep Cleaning Services & Prices in Coimbatore',
     lead:
@@ -102,6 +118,10 @@ export const STATIC_PAGES = [
       {
         heading: 'Deep Cleaning vs. Regular Housekeeping in Coimbatore',
         text: 'Scheduled deep cleaning removes baked-on chimney grease, borewell limescale on shower glass, packed red-soil dust inside sliding window tracks, ceiling fans, tile grout, and mattress allergens.',
+      },
+      {
+        heading: 'How to Choose the Right Deep Cleaning Package in Coimbatore',
+        text: 'Compare standalone kitchen chimney degreasing (₹1,650) and bathroom descaling (₹699) against full occupied home packages and intensive post-renovation handover cleans including paint-speck scraping, POP dust extraction, and wardrobe interiors. Weekend commercial and clinic shifts available with GST billing.',
       },
     ],
     images: [
@@ -128,7 +148,7 @@ export const STATIC_PAGES = [
     description:
       'View unedited before and after deep cleaning photos from Coimbatore apartments: kitchen chimney degreasing, hard-water glass descaling & sofa cleaning.',
     keywords:
-      'before and after deep cleaning Coimbatore, kitchen degreasing before and after photos, bathroom hard-water stain removal results, sofa coffee stain removal Coimbatore, real apartment cleaning gallery RS Puram, post-handover flat cleaning Peelamedu, chimney cleaning before after Coimbatore, deep cleaning results Saibaba Colony, villa cleaning portfolio Race Course',
+      'before and after deep cleaning Coimbatore, kitchen degreasing before and after photos, bathroom hard-water stain removal results, sofa coffee stain removal Coimbatore, real apartment cleaning gallery RS Puram, post-handover flat cleaning Peelamedu, chimney cleaning before after Coimbatore, deep cleaning results Saibaba Colony, villa cleaning portfolio Race Course, shower glass limescale removal proof, upholstery low moisture extraction results, vitrified floor polishing before after',
     ogImage: '/src/assets/images/bath_split_after.jpg',
     h1: 'Deep Cleaning Project Gallery in Coimbatore',
     lead:
@@ -141,6 +161,10 @@ export const STATIC_PAGES = [
       {
         heading: 'Completed Home, Kitchen & Bathroom Deep Cleaning Results',
         text: 'Inspect project notes, buildup conditions addressed, crew durations, and final restored finishes across residential apartments and villas.',
+      },
+      {
+        heading: 'How to Read Our Coimbatore Before & After Deep Cleaning Results',
+        text: 'Benchmark expected outcomes across stainless steel chimneys, toughened shower enclosures (90–98% limescale clarity without acid etching), light fabric upholstery (3–4 hour dry time), and vitrified or marble floors.',
       },
     ],
     images: [
@@ -183,7 +207,7 @@ export const STATIC_PAGES = [
     description:
       'Calculate an instant deep cleaning estimate and book verified home, kitchen, bathroom, sofa, or office cleaners anywhere in Coimbatore. Call +91 422 254 0192.',
     keywords:
-      'book deep cleaning in Coimbatore, deep cleaning quote Coimbatore, home cleaning booking RS Puram, deep cleaning price calculator Coimbatore, schedule house cleaners Peelamedu, cleaning service contact number Coimbatore, same week deep cleaning Saravanampatti, weekend office cleaning booking Coimbatore, house cleaning estimate Singanallur',
+      'book deep cleaning in Coimbatore, deep cleaning quote Coimbatore, home cleaning booking RS Puram, deep cleaning price calculator Coimbatore, schedule house cleaners Peelamedu, cleaning service contact number Coimbatore, same week deep cleaning Saravanampatti, weekend office cleaning booking Coimbatore, house cleaning estimate Singanallur, deep cleaning WhatsApp quote Coimbatore, zero travel surcharge cleaners Coimbatore, morning shift deep cleaning booking',
     ogImage: '/src/assets/images/sofa_after_real_1797940381239.jpg',
     h1: 'Book Deep Cleaning Services in Coimbatore',
     lead:
@@ -196,6 +220,10 @@ export const STATIC_PAGES = [
       {
         heading: 'Coimbatore Deep Cleaning Service Zones',
         text: 'Zero travel surcharge across RS Puram, Race Course, Peelamedu, Saibaba Colony, Gandhipuram, Saravanampatti, Singanallur, Vadavalli, Avinashi Road, Ramanathapuram, Hopes College, Thudiyalur, Kuniyamuthur, and Kovaipudur.',
+      },
+      {
+        heading: 'How Deep Cleaning Booking & On-Time Dispatch Works in Coimbatore',
+        text: 'Same-week morning (7:30 AM) and afternoon (1:30 PM) residential dispatch, weekend commercial shifts with GST invoicing, zero upfront payment for standard home bookings, and payment after supervisor walkthrough via UPI, card, bank transfer, or cash.',
       },
     ],
     images: [],

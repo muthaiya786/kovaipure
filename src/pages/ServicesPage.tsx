@@ -5,7 +5,9 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SafeImage } from '../components/SafeImage';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoKeywordSection } from '../components/SeoKeywordSection';
+import { PageContentGuide } from '../components/PageContentGuide';
 import { PAGE_SEO, ROUTES } from '../data/seoConfig';
+import { SERVICES_EDITORIAL_GUIDE } from '../data/seoContentData';
 import { PRICING_TABLE, SERVICES, type ServiceCategory } from '../data/siteData';
 
 const FILTERS: { id: ServiceCategory; label: string }[] = [
@@ -247,6 +249,8 @@ export function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <PageContentGuide guide={SERVICES_EDITORIAL_GUIDE} />
 
       <SeoKeywordSection seo={seo} />
     </>
