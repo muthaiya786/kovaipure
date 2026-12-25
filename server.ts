@@ -4,6 +4,13 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
+import {
+  SITE_ORIGIN,
+  SITEMAP_LASTMOD,
+  STATIC_PAGES,
+  escapeHtml,
+  renderPageHtml,
+} from './seo/staticPagesData.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -22,231 +29,18 @@ interface InquiryRecord {
   createdAt: string;
 }
 
-interface SitemapPageEntry {
-  filename: string;
-  routePath: string;
-  priority: string;
-  changefreq: string;
-  images: { path: string; title: string }[];
-}
-
-const CANONICAL_ROUTES = {
-  home: '/',
-  about: '/about-deep-cleaning-company-coimbatore',
-  services: '/deep-cleaning-services-coimbatore',
-  gallery: '/deep-cleaning-before-after-gallery-coimbatore',
-  contact: '/book-deep-cleaning-coimbatore',
-} as const;
-
 const LEGACY_REDIRECTS: { from: string; to: string }[] = [
-  { from: '/about', to: CANONICAL_ROUTES.about },
-  { from: '/services', to: CANONICAL_ROUTES.services },
-  { from: '/gallery', to: CANONICAL_ROUTES.gallery },
-  { from: '/contact', to: CANONICAL_ROUTES.contact },
+  { from: '/about', to: '/about-deep-cleaning-company-coimbatore' },
+  { from: '/services', to: '/deep-cleaning-services-coimbatore' },
+  { from: '/gallery', to: '/deep-cleaning-before-after-gallery-coimbatore' },
+  { from: '/contact', to: '/book-deep-cleaning-coimbatore' },
 ];
 
-interface RouteHeadMeta {
-  title: string;
-  description: string;
-  keywords: string;
-  canonicalPath: string;
-}
-
-const ROUTE_HEAD_META: Record<string, RouteHeadMeta> = {
-  [CANONICAL_ROUTES.home]: {
-    title: 'Deep Cleaning Services in Coimbatore | Kovai Pure',
-    description:
-      'Eco-friendly home, kitchen, bathroom, sofa & office deep cleaning services in Coimbatore. Transparent pricing, trained staff, and 48-hour guarantee.',
-    keywords:
-      'deep cleaning services in Coimbatore, home deep cleaning Coimbatore, full house cleaning services RS Puram, villa deep cleaning Race Course, eco-friendly cleaners Peelamedu, professional housekeeping Coimbatore, apartment deep cleaning Saibaba Colony, deep cleaning near me Coimbatore, house sanitization services Coimbatore, affordable deep cleaning Coimbatore',
-    canonicalPath: CANONICAL_ROUTES.home,
-  },
-  [CANONICAL_ROUTES.about]: {
-    title: 'Best Deep Cleaning Company in Coimbatore | About Kovai Pure',
-    description:
-      'Meet Kovai Pure, a trusted deep cleaning company in Coimbatore with background-verified staff, HEPA-13 vacuums, and eco-friendly cleaning agents.',
-    keywords:
-      'best deep cleaning company in Coimbatore, verified cleaning crew Coimbatore, eco-friendly house cleaning company RS Puram, HEPA-13 home sanitization Coimbatore, non-toxic deep cleaning agents, salaried housekeeping professionals Tamil Nadu, trusted cleaning agency Coimbatore, local deep cleaning specialists RS Puram, safe cleaning for kids and pets Coimbatore',
-    canonicalPath: CANONICAL_ROUTES.about,
-  },
-  [CANONICAL_ROUTES.services]: {
-    title: 'House & Office Deep Cleaning Services Coimbatore | Rates',
-    description:
-      'Compare transparent prices for 1BHK–4BHK home deep cleaning, kitchen chimney degreasing, bathroom descaling, sofa steam & office cleaning in Coimbatore.',
-    keywords:
-      'house and office deep cleaning services Coimbatore, 2BHK deep cleaning cost Coimbatore, 1BHK house cleaning price Coimbatore, 3BHK villa deep cleaning rates Coimbatore, modular kitchen chimney cleaning Coimbatore, bathroom descaling services Peelamedu, sofa steam cleaning price Coimbatore, mattress sanitization Coimbatore, post-renovation cleaning Saravanampatti, move-in cleaning services Coimbatore, commercial office cleaning Avinashi Road',
-    canonicalPath: CANONICAL_ROUTES.services,
-  },
-  [CANONICAL_ROUTES.gallery]: {
-    title: 'Before & After Deep Cleaning Coimbatore | Real Results',
-    description:
-      'View unedited before and after deep cleaning photos from Coimbatore apartments: kitchen chimney degreasing, hard-water glass descaling & sofa cleaning.',
-    keywords:
-      'before and after deep cleaning Coimbatore, kitchen degreasing before and after photos, bathroom hard-water stain removal results, sofa coffee stain removal Coimbatore, real apartment cleaning gallery RS Puram, post-handover flat cleaning Peelamedu, chimney cleaning before after Coimbatore, deep cleaning results Saibaba Colony, villa cleaning portfolio Race Course',
-    canonicalPath: CANONICAL_ROUTES.gallery,
-  },
-  [CANONICAL_ROUTES.contact]: {
-    title: 'Book Deep Cleaning in Coimbatore | Free Quote & Estimator',
-    description:
-      'Calculate an instant deep cleaning estimate and book verified home, kitchen, bathroom, sofa, or office cleaners anywhere in Coimbatore. Call +91 422 254 0192.',
-    keywords:
-      'book deep cleaning in Coimbatore, deep cleaning quote Coimbatore, home cleaning booking RS Puram, deep cleaning price calculator Coimbatore, schedule house cleaners Peelamedu, cleaning service contact number Coimbatore, same week deep cleaning Saravanampatti, weekend office cleaning booking Coimbatore, house cleaning estimate Singanallur',
-    canonicalPath: CANONICAL_ROUTES.contact,
-  },
-};
-
-function escapeAttr(value: string): string {
-  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-function injectRouteHeadMeta(html: string, reqPath: string, origin: string): string {
-  const normalized = reqPath === '/' ? '/' : reqPath.replace(/\/+$/, '');
-  const meta = ROUTE_HEAD_META[normalized] || ROUTE_HEAD_META[CANONICAL_ROUTES.home];
-  const canonicalUrl = `${origin}${meta.canonicalPath}`;
-
-  return html
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttr(meta.title)}</title>`)
-    .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="description" content="${escapeAttr(meta.description)}" />`
-    )
-    .replace(
-      /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="keywords" content="${escapeAttr(meta.keywords)}" />`
-    )
-    .replace(
-      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:title" content="${escapeAttr(meta.title)}" />`
-    )
-    .replace(
-      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:description" content="${escapeAttr(meta.description)}" />`
-    )
-    .replace(
-      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:url" content="${escapeAttr(canonicalUrl)}" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`
-    )
-    .replace(
-      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-      `<link rel="canonical" href="${escapeAttr(canonicalUrl)}" />`
-    )
-    .replace(
-      /<link\s+rel="alternate"\s+href="[^"]*"\s+hreflang="en-IN"\s*\/?>/i,
-      `<link rel="alternate" href="${escapeAttr(canonicalUrl)}" hreflang="en-IN" />`
-    )
-    .replace(
-      /<link\s+rel="alternate"\s+href="[^"]*"\s+hreflang="x-default"\s*\/?>/i,
-      `<link rel="alternate" href="${escapeAttr(canonicalUrl)}" hreflang="x-default" />`
-    );
-}
-
-const SITEMAP_PAGES: SitemapPageEntry[] = [
-  {
-    filename: 'sitemap-home.xml',
-    routePath: CANONICAL_ROUTES.home,
-    priority: '1.0',
-    changefreq: 'weekly',
-    images: [
-      {
-        path: '/src/assets/images/hero_living_room_1797939715547.jpg',
-        title: 'Deep Cleaning Services in Coimbatore – Living Room',
-      },
-    ],
-  },
-  {
-    filename: 'sitemap-about.xml',
-    routePath: CANONICAL_ROUTES.about,
-    priority: '0.8',
-    changefreq: 'monthly',
-    images: [
-      {
-        path: '/src/assets/images/cleaning_equipment_team_1797939718239.jpg',
-        title: 'Eco-Friendly Deep Cleaning Equipment in Coimbatore',
-      },
-    ],
-  },
-  {
-    filename: 'sitemap-services.xml',
-    routePath: CANONICAL_ROUTES.services,
-    priority: '0.9',
-    changefreq: 'weekly',
-    images: [
-      {
-        path: '/src/assets/images/kitchen_after_real_1797940380356.jpg',
-        title: 'Modular Kitchen and Chimney Degreasing in Coimbatore',
-      },
-      {
-        path: '/src/assets/images/post_renovation_clean_1797939717674.jpg',
-        title: 'Post-Renovation and Move-In Deep Cleaning Coimbatore',
-      },
-    ],
-  },
-  {
-    filename: 'sitemap-gallery.xml',
-    routePath: CANONICAL_ROUTES.gallery,
-    priority: '0.8',
-    changefreq: 'weekly',
-    images: [
-      {
-        path: '/src/assets/images/kitchen_before_real_1797940380492.jpg',
-        title: 'Kitchen Deep Cleaning Before – RS Puram Coimbatore',
-      },
-      {
-        path: '/src/assets/images/kitchen_after_real_1797940380356.jpg',
-        title: 'Kitchen Deep Cleaning After – RS Puram Coimbatore',
-      },
-      {
-        path: '/src/assets/images/bath_split_before.jpg',
-        title: 'Bathroom Hard-Water Glass Before – Peelamedu Coimbatore',
-      },
-      {
-        path: '/src/assets/images/bath_split_after.jpg',
-        title: 'Bathroom Hard-Water Glass After – Peelamedu Coimbatore',
-      },
-      {
-        path: '/src/assets/images/sofa_before_real_1797940381823.jpg',
-        title: 'Sofa Steam Cleaning Before – Saibaba Colony Coimbatore',
-      },
-      {
-        path: '/src/assets/images/sofa_after_real_1797940381239.jpg',
-        title: 'Sofa Steam Cleaning After – Saibaba Colony Coimbatore',
-      },
-    ],
-  },
-  {
-    filename: 'sitemap-contact.xml',
-    routePath: CANONICAL_ROUTES.contact,
-    priority: '0.9',
-    changefreq: 'monthly',
-    images: [],
-  },
-];
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
-function resolveOrigin(_req: Request): string {
-  return 'https://kovaipure.vercel.app';
-}
-
-function buildRobotsTxt(origin: string): string {
+function buildRobotsTxt(): string {
   const sitemapLines = [
-    `Sitemap: ${origin}/sitemap.xml`,
-    ...SITEMAP_PAGES.map((page) => `Sitemap: ${origin}/${page.filename}`),
+    `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
+    `Sitemap: ${SITE_ORIGIN}/sitemap-index.xml`,
+    ...STATIC_PAGES.map((page) => `Sitemap: ${SITE_ORIGIN}/${page.sitemapFile}`),
   ];
 
   return [
@@ -274,12 +68,38 @@ function buildRobotsTxt(origin: string): string {
   ].join('\n');
 }
 
-function buildSitemapIndex(origin: string): string {
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const items = SITEMAP_PAGES.map(
+function buildFlatSitemapXml(): string {
+  const entries = STATIC_PAGES.map((page) => {
+    const imageNodes = page.images
+      .map(
+        (img) => `    <image:image>
+      <image:loc>${escapeHtml(`${SITE_ORIGIN}${img.path}`)}</image:loc>
+      <image:title>${escapeHtml(img.title)}</image:title>
+    </image:image>`
+      )
+      .join('\n');
+
+    return `  <url>
+    <loc>${escapeHtml(`${SITE_ORIGIN}${page.route}`)}</loc>
+    <lastmod>${SITEMAP_LASTMOD}</lastmod>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>${imageNodes ? `\n${imageNodes}` : ''}
+  </url>`;
+  }).join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${entries}
+</urlset>
+`;
+}
+
+function buildSitemapIndexXml(): string {
+  const items = STATIC_PAGES.map(
     (page) => `  <sitemap>
-    <loc>${escapeXml(`${origin}/${page.filename}`)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${escapeHtml(`${SITE_ORIGIN}/${page.sitemapFile}`)}</loc>
+    <lastmod>${SITEMAP_LASTMOD}</lastmod>
   </sitemap>`
   ).join('\n');
 
@@ -290,8 +110,7 @@ ${items}
 `;
 }
 
-function buildPageSitemap(origin: string, page: SitemapPageEntry): string {
-  const lastmod = new Date().toISOString().slice(0, 10);
+function buildPageSitemapXml(page: (typeof STATIC_PAGES)[number]): string {
   const hasImages = page.images.length > 0;
   const imageNs = hasImages
     ? '\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'
@@ -299,8 +118,8 @@ function buildPageSitemap(origin: string, page: SitemapPageEntry): string {
   const imageNodes = page.images
     .map(
       (img) => `    <image:image>
-      <image:loc>${escapeXml(`${origin}${img.path}`)}</image:loc>
-      <image:title>${escapeXml(img.title)}</image:title>
+      <image:loc>${escapeHtml(`${SITE_ORIGIN}${img.path}`)}</image:loc>
+      <image:title>${escapeHtml(img.title)}</image:title>
     </image:image>`
     )
     .join('\n');
@@ -308,13 +127,18 @@ function buildPageSitemap(origin: string, page: SitemapPageEntry): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${imageNs}>
   <url>
-    <loc>${escapeXml(`${origin}${page.routePath}`)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${escapeHtml(`${SITE_ORIGIN}${page.route}`)}</loc>
+    <lastmod>${SITEMAP_LASTMOD}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>${imageNodes ? `\n${imageNodes}` : ''}
   </url>
 </urlset>
 `;
+}
+
+function findStaticPage(reqPath: string) {
+  const normalized = reqPath === '/' ? '/' : reqPath.replace(/\/+$/, '');
+  return STATIC_PAGES.find((p) => p.route === normalized) || STATIC_PAGES[0];
 }
 
 const DATA_DIR = path.resolve(__dirname, 'data');
@@ -384,39 +208,39 @@ async function startServer() {
   app.set('trust proxy', true);
   app.use(express.json({ limit: '100kb' }));
 
-  // Keep API endpoints out of search engine indexes
   app.use('/api', (_req: Request, res: Response, next) => {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     next();
   });
 
-  // Dynamic robots.txt matching active origin for error-free indexing
-  app.get('/robots.txt', (req: Request, res: Response) => {
-    const origin = resolveOrigin(req);
+  app.get('/robots.txt', (_req: Request, res: Response) => {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    res.send(buildRobotsTxt(origin));
+    res.send(buildRobotsTxt());
   });
 
-  // Dynamic XML Sitemap Index
-  app.get('/sitemap.xml', (req: Request, res: Response) => {
-    const origin = resolveOrigin(req);
+  // Flat sitemap listing all 5 canonical URLs directly (zero-error discovery)
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    res.send(buildSitemapIndex(origin));
+    res.send(buildFlatSitemapXml());
   });
 
-  // Dynamic Separate XML Sitemap per Page
-  for (const page of SITEMAP_PAGES) {
-    app.get(`/${page.filename}`, (req: Request, res: Response) => {
-      const origin = resolveOrigin(req);
+  // Sitemap index referencing the 5 separate per-page sitemaps
+  app.get('/sitemap-index.xml', (_req: Request, res: Response) => {
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(buildSitemapIndexXml());
+  });
+
+  for (const page of STATIC_PAGES) {
+    app.get(`/${page.sitemapFile}`, (_req: Request, res: Response) => {
       res.setHeader('Content-Type', 'application/xml; charset=utf-8');
       res.setHeader('Cache-Control', 'public, max-age=3600');
-      res.send(buildPageSitemap(origin, page));
+      res.send(buildPageSitemapXml(page));
     });
   }
 
-  // Permanent 301 redirects from short legacy slugs to canonical keyword URLs
   for (const redirect of LEGACY_REDIRECTS) {
     app.get(redirect.from, (req: Request, res: Response) => {
       const qIndex = req.originalUrl.indexOf('?');
@@ -507,9 +331,9 @@ async function startServer() {
         const templatePath = path.resolve(__dirname, 'index.html');
         let html = fs.readFileSync(templatePath, 'utf-8');
         html = await vite.transformIndexHtml(req.originalUrl, html);
-        const origin = resolveOrigin(req);
         const requestPathname = req.originalUrl.split('?')[0] || '/';
-        html = injectRouteHeadMeta(html, requestPathname, origin);
+        const page = findStaticPage(requestPathname);
+        html = renderPageHtml(html, page);
         res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('X-Robots-Tag', 'index, follow');
         res.send(html);
@@ -519,19 +343,15 @@ async function startServer() {
     });
   } else {
     const distPath = path.resolve(__dirname, 'dist');
-    const indexHtmlTemplate = fs.existsSync(path.join(distPath, 'index.html'))
-      ? fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8')
-      : '';
-    app.use(express.static(distPath, { index: false }));
+    app.use(express.static(distPath));
     app.get('*', (req: Request, res: Response) => {
-      const origin = resolveOrigin(req);
-      const html = indexHtmlTemplate
-        ? injectRouteHeadMeta(indexHtmlTemplate, req.path, origin)
-        : '';
+      const requestPathname = req.originalUrl.split('?')[0] || '/';
+      const page = findStaticPage(requestPathname);
+      const staticPagePath = path.join(distPath, page.outputFile);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('X-Robots-Tag', 'index, follow');
-      if (html) {
-        res.send(html);
+      if (fs.existsSync(staticPagePath)) {
+        res.sendFile(staticPagePath);
       } else {
         res.sendFile(path.join(distPath, 'index.html'));
       }

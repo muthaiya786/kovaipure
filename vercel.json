@@ -1,0 +1,48 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/about-deep-cleaning-company-coimbatore",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/deep-cleaning-services-coimbatore",
+      "permanent": true
+    },
+    {
+      "source": "/gallery",
+      "destination": "/deep-cleaning-before-after-gallery-coimbatore",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/book-deep-cleaning-coimbatore",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sitemap(.*).xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|src/|robots\\.txt|sitemap.*\\.xml|api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

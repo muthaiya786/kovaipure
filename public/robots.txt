@@ -18,6 +18,7 @@ User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://kovaipure.vercel.app/sitemap.xml
+Sitemap: https://kovaipure.vercel.app/sitemap-index.xml
 Sitemap: https://kovaipure.vercel.app/sitemap-home.xml
 Sitemap: https://kovaipure.vercel.app/sitemap-about.xml
 Sitemap: https://kovaipure.vercel.app/sitemap-services.xml

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://kovaipure.vercel.app/sitemap-home.xml</loc>
+    <lastmod>2026-12-25</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://kovaipure.vercel.app/sitemap-about.xml</loc>
+    <lastmod>2026-12-25</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://kovaipure.vercel.app/sitemap-services.xml</loc>
+    <lastmod>2026-12-25</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://kovaipure.vercel.app/sitemap-gallery.xml</loc>
+    <lastmod>2026-12-25</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://kovaipure.vercel.app/sitemap-contact.xml</loc>
+    <lastmod>2026-12-25</lastmod>
+  </sitemap>
+</sitemapindex>
