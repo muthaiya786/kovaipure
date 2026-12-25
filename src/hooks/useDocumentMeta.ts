@@ -19,10 +19,7 @@ interface DocumentMetaOptions {
 const DYNAMIC_LD_ATTR = 'data-kp-dynamic-schema';
 
 function resolveOrigin(): string {
-  if (typeof window !== 'undefined' && window.location.origin) {
-    return window.location.origin.replace(/\/+$/, '');
-  }
-  return DEFAULT_SITE_ORIGIN;
+  return DEFAULT_SITE_ORIGIN.replace(/\/+$/, '');
 }
 
 export function useDocumentMeta({

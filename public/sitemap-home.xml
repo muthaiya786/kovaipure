@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://kovaipure.in/</loc>
+    <loc>https://kovaipure.vercel.app/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://kovaipure.in/src/assets/images/hero_living_room_1797939715547.jpg</image:loc>
+      <image:loc>https://kovaipure.vercel.app/src/assets/images/hero_living_room_1797939715547.jpg</image:loc>
       <image:title>Deep Cleaning Services in Coimbatore – Living Room</image:title>
     </image:image>
   </url>

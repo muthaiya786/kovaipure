@@ -17,9 +17,9 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://kovaipure.in/sitemap.xml
-Sitemap: https://kovaipure.in/sitemap-home.xml
-Sitemap: https://kovaipure.in/sitemap-about.xml
-Sitemap: https://kovaipure.in/sitemap-services.xml
-Sitemap: https://kovaipure.in/sitemap-gallery.xml
-Sitemap: https://kovaipure.in/sitemap-contact.xml
+Sitemap: https://kovaipure.vercel.app/sitemap.xml
+Sitemap: https://kovaipure.vercel.app/sitemap-home.xml
+Sitemap: https://kovaipure.vercel.app/sitemap-about.xml
+Sitemap: https://kovaipure.vercel.app/sitemap-services.xml
+Sitemap: https://kovaipure.vercel.app/sitemap-gallery.xml
+Sitemap: https://kovaipure.vercel.app/sitemap-contact.xml

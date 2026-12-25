@@ -1,5 +1,5 @@
 export const SITE_BRAND = 'Kovai Pure';
-export const DEFAULT_SITE_ORIGIN = 'https://kovaipure.in';
+export const DEFAULT_SITE_ORIGIN = 'https://kovaipure.vercel.app';
 
 export const ROUTES = {
   home: '/',
@@ -47,6 +47,10 @@ export const PAGE_SEO: Record<PageSeoMeta['key'], PageSeoMeta> = {
       'villa deep cleaning Race Course',
       'eco-friendly cleaners Peelamedu',
       'professional housekeeping Coimbatore',
+      'apartment deep cleaning Saibaba Colony',
+      'deep cleaning near me Coimbatore',
+      'house sanitization services Coimbatore',
+      'affordable deep cleaning Coimbatore',
     ],
     ogImage: '/src/assets/images/hero_living_room_1797939715547.jpg',
     sectionHeading: 'Targeted Deep Cleaning Specialties in Coimbatore',
@@ -100,6 +104,9 @@ export const PAGE_SEO: Record<PageSeoMeta['key'], PageSeoMeta> = {
       'HEPA-13 home sanitization Coimbatore',
       'non-toxic deep cleaning agents',
       'salaried housekeeping professionals Tamil Nadu',
+      'trusted cleaning agency Coimbatore',
+      'local deep cleaning specialists RS Puram',
+      'safe cleaning for kids and pets Coimbatore',
     ],
     ogImage: '/src/assets/images/cleaning_equipment_team_1797939718239.jpg',
     sectionHeading: 'Core Cleaning Credentials & Service Focus',
@@ -139,10 +146,14 @@ export const PAGE_SEO: Record<PageSeoMeta['key'], PageSeoMeta> = {
     primaryKeyword: 'House & Office Deep Cleaning Services Coimbatore',
     secondaryKeywords: [
       '2BHK deep cleaning cost Coimbatore',
+      '1BHK house cleaning price Coimbatore',
+      '3BHK villa deep cleaning rates Coimbatore',
       'modular kitchen chimney cleaning Coimbatore',
       'bathroom descaling services Peelamedu',
       'sofa steam cleaning price Coimbatore',
+      'mattress sanitization Coimbatore',
       'post-renovation cleaning Saravanampatti',
+      'move-in cleaning services Coimbatore',
       'commercial office cleaning Avinashi Road',
     ],
     ogImage: '/src/assets/images/kitchen_after_real_1797940380356.jpg',
@@ -192,6 +203,9 @@ export const PAGE_SEO: Record<PageSeoMeta['key'], PageSeoMeta> = {
       'sofa coffee stain removal Coimbatore',
       'real apartment cleaning gallery RS Puram',
       'post-handover flat cleaning Peelamedu',
+      'chimney cleaning before after Coimbatore',
+      'deep cleaning results Saibaba Colony',
+      'villa cleaning portfolio Race Course',
     ],
     ogImage: '/src/assets/images/bath_split_after.jpg',
     sectionHeading: 'Explore Cleaning Results by Service Type',
@@ -235,6 +249,9 @@ export const PAGE_SEO: Record<PageSeoMeta['key'], PageSeoMeta> = {
       'deep cleaning price calculator Coimbatore',
       'schedule house cleaners Peelamedu',
       'cleaning service contact number Coimbatore',
+      'same week deep cleaning Saravanampatti',
+      'weekend office cleaning booking Coimbatore',
+      'house cleaning estimate Singanallur',
     ],
     ogImage: '/src/assets/images/sofa_after_real_1797940381239.jpg',
     sectionHeading: 'Fast Booking Across Coimbatore Neighborhoods',

@@ -2,32 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://kovaipure.in/deep-cleaning-before-after-gallery-coimbatore</loc>
+    <loc>https://kovaipure.vercel.app/deep-cleaning-before-after-gallery-coimbatore</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://kovaipure.in/src/assets/images/kitchen_before_real_1797940380492.jpg</image:loc>
+      <image:loc>https://kovaipure.vercel.app/src/assets/images/kitchen_before_real_1797940380492.jpg</image:loc>
       <image:title>Kitchen Deep Cleaning Before – RS Puram Coimbatore</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://kovaipure.in/src/assets/images/kitchen_after_real_1797940380356.jpg</image:loc>
+      <image:loc>https://kovaipure.vercel.app/src/assets/images/kitchen_after_real_1797940380356.jpg</image:loc>
       <image:title>Kitchen Deep Cleaning After – RS Puram Coimbatore</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://kovaipure.in/src/assets/images/bath_split_before.jpg</image:loc>
+      <image:loc>https://kovaipure.vercel.app/src/assets/images/bath_split_before.jpg</image:loc>
       <image:title>Bathroom Hard-Water Glass Before – Peelamedu Coimbatore</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://kovaipure.in/src/assets/images/bath_split_after.jpg</image:loc>
+      <image:loc>https://kovaipure.vercel.app/src/assets/images/bath_split_after.jpg</image:loc>
       <image:title>Bathroom Hard-Water Glass After – Peelamedu Coimbatore</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://kovaipure.in/src/assets/images/sofa_before_real_1797940381823.jpg</image:loc>
+      <image:loc>https://kovaipure.vercel.app/src/assets/images/sofa_before_real_1797940381823.jpg</image:loc>
       <image:title>Sofa Steam Cleaning Before – Saibaba Colony Coimbatore</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://kovaipure.in/src/assets/images/sofa_after_real_1797940381239.jpg</image:loc>
+      <image:loc>https://kovaipure.vercel.app/src/assets/images/sofa_after_real_1797940381239.jpg</image:loc>
       <image:title>Sofa Steam Cleaning After – Saibaba Colony Coimbatore</image:title>
     </image:image>
   </url>

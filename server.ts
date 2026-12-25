@@ -45,6 +45,109 @@ const LEGACY_REDIRECTS: { from: string; to: string }[] = [
   { from: '/contact', to: CANONICAL_ROUTES.contact },
 ];
 
+interface RouteHeadMeta {
+  title: string;
+  description: string;
+  keywords: string;
+  canonicalPath: string;
+}
+
+const ROUTE_HEAD_META: Record<string, RouteHeadMeta> = {
+  [CANONICAL_ROUTES.home]: {
+    title: 'Deep Cleaning Services in Coimbatore | Kovai Pure',
+    description:
+      'Eco-friendly home, kitchen, bathroom, sofa & office deep cleaning services in Coimbatore. Transparent pricing, trained staff, and 48-hour guarantee.',
+    keywords:
+      'deep cleaning services in Coimbatore, home deep cleaning Coimbatore, full house cleaning services RS Puram, villa deep cleaning Race Course, eco-friendly cleaners Peelamedu, professional housekeeping Coimbatore, apartment deep cleaning Saibaba Colony, deep cleaning near me Coimbatore, house sanitization services Coimbatore, affordable deep cleaning Coimbatore',
+    canonicalPath: CANONICAL_ROUTES.home,
+  },
+  [CANONICAL_ROUTES.about]: {
+    title: 'Best Deep Cleaning Company in Coimbatore | About Kovai Pure',
+    description:
+      'Meet Kovai Pure, a trusted deep cleaning company in Coimbatore with background-verified staff, HEPA-13 vacuums, and eco-friendly cleaning agents.',
+    keywords:
+      'best deep cleaning company in Coimbatore, verified cleaning crew Coimbatore, eco-friendly house cleaning company RS Puram, HEPA-13 home sanitization Coimbatore, non-toxic deep cleaning agents, salaried housekeeping professionals Tamil Nadu, trusted cleaning agency Coimbatore, local deep cleaning specialists RS Puram, safe cleaning for kids and pets Coimbatore',
+    canonicalPath: CANONICAL_ROUTES.about,
+  },
+  [CANONICAL_ROUTES.services]: {
+    title: 'House & Office Deep Cleaning Services Coimbatore | Rates',
+    description:
+      'Compare transparent prices for 1BHK–4BHK home deep cleaning, kitchen chimney degreasing, bathroom descaling, sofa steam & office cleaning in Coimbatore.',
+    keywords:
+      'house and office deep cleaning services Coimbatore, 2BHK deep cleaning cost Coimbatore, 1BHK house cleaning price Coimbatore, 3BHK villa deep cleaning rates Coimbatore, modular kitchen chimney cleaning Coimbatore, bathroom descaling services Peelamedu, sofa steam cleaning price Coimbatore, mattress sanitization Coimbatore, post-renovation cleaning Saravanampatti, move-in cleaning services Coimbatore, commercial office cleaning Avinashi Road',
+    canonicalPath: CANONICAL_ROUTES.services,
+  },
+  [CANONICAL_ROUTES.gallery]: {
+    title: 'Before & After Deep Cleaning Coimbatore | Real Results',
+    description:
+      'View unedited before and after deep cleaning photos from Coimbatore apartments: kitchen chimney degreasing, hard-water glass descaling & sofa cleaning.',
+    keywords:
+      'before and after deep cleaning Coimbatore, kitchen degreasing before and after photos, bathroom hard-water stain removal results, sofa coffee stain removal Coimbatore, real apartment cleaning gallery RS Puram, post-handover flat cleaning Peelamedu, chimney cleaning before after Coimbatore, deep cleaning results Saibaba Colony, villa cleaning portfolio Race Course',
+    canonicalPath: CANONICAL_ROUTES.gallery,
+  },
+  [CANONICAL_ROUTES.contact]: {
+    title: 'Book Deep Cleaning in Coimbatore | Free Quote & Estimator',
+    description:
+      'Calculate an instant deep cleaning estimate and book verified home, kitchen, bathroom, sofa, or office cleaners anywhere in Coimbatore. Call +91 422 254 0192.',
+    keywords:
+      'book deep cleaning in Coimbatore, deep cleaning quote Coimbatore, home cleaning booking RS Puram, deep cleaning price calculator Coimbatore, schedule house cleaners Peelamedu, cleaning service contact number Coimbatore, same week deep cleaning Saravanampatti, weekend office cleaning booking Coimbatore, house cleaning estimate Singanallur',
+    canonicalPath: CANONICAL_ROUTES.contact,
+  },
+};
+
+function escapeAttr(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function injectRouteHeadMeta(html: string, reqPath: string, origin: string): string {
+  const normalized = reqPath === '/' ? '/' : reqPath.replace(/\/+$/, '');
+  const meta = ROUTE_HEAD_META[normalized] || ROUTE_HEAD_META[CANONICAL_ROUTES.home];
+  const canonicalUrl = `${origin}${meta.canonicalPath}`;
+
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttr(meta.title)}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="description" content="${escapeAttr(meta.description)}" />`
+    )
+    .replace(
+      /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="keywords" content="${escapeAttr(meta.keywords)}" />`
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:title" content="${escapeAttr(meta.title)}" />`
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:description" content="${escapeAttr(meta.description)}" />`
+    )
+    .replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:url" content="${escapeAttr(canonicalUrl)}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`
+    )
+    .replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+      `<link rel="canonical" href="${escapeAttr(canonicalUrl)}" />`
+    )
+    .replace(
+      /<link\s+rel="alternate"\s+href="[^"]*"\s+hreflang="en-IN"\s*\/?>/i,
+      `<link rel="alternate" href="${escapeAttr(canonicalUrl)}" hreflang="en-IN" />`
+    )
+    .replace(
+      /<link\s+rel="alternate"\s+href="[^"]*"\s+hreflang="x-default"\s*\/?>/i,
+      `<link rel="alternate" href="${escapeAttr(canonicalUrl)}" hreflang="x-default" />`
+    );
+}
+
 const SITEMAP_PAGES: SitemapPageEntry[] = [
   {
     filename: 'sitemap-home.xml',
@@ -136,21 +239,8 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function resolveOrigin(req: Request): string {
-  const envUrl = process.env.APP_URL?.trim();
-  if (envUrl && /^https?:\/\//i.test(envUrl)) {
-    return envUrl.replace(/\/+$/, '');
-  }
-  const forwardedProto = req.headers['x-forwarded-proto'];
-  const proto =
-    typeof forwardedProto === 'string' && forwardedProto.length > 0
-      ? forwardedProto.split(',')[0].trim()
-      : req.protocol || 'https';
-  const host = req.get('host');
-  if (host) {
-    return `${proto}://${host}`;
-  }
-  return 'https://kovaipure.in';
+function resolveOrigin(_req: Request): string {
+  return 'https://kovaipure.vercel.app';
 }
 
 function buildRobotsTxt(origin: string): string {
@@ -405,15 +495,46 @@ async function startServer() {
   if (!isProd) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+    app.use('*', async (req: Request, res: Response, next) => {
+      if (req.method !== 'GET' || req.originalUrl.startsWith('/api')) {
+        next();
+        return;
+      }
+      try {
+        const templatePath = path.resolve(__dirname, 'index.html');
+        let html = fs.readFileSync(templatePath, 'utf-8');
+        html = await vite.transformIndexHtml(req.originalUrl, html);
+        const origin = resolveOrigin(req);
+        const requestPathname = req.originalUrl.split('?')[0] || '/';
+        html = injectRouteHeadMeta(html, requestPathname, origin);
+        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('X-Robots-Tag', 'index, follow');
+        res.send(html);
+      } catch (err) {
+        next(err);
+      }
+    });
   } else {
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req: Request, res: Response) => {
+    const indexHtmlTemplate = fs.existsSync(path.join(distPath, 'index.html'))
+      ? fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8')
+      : '';
+    app.use(express.static(distPath, { index: false }));
+    app.get('*', (req: Request, res: Response) => {
+      const origin = resolveOrigin(req);
+      const html = indexHtmlTemplate
+        ? injectRouteHeadMeta(indexHtmlTemplate, req.path, origin)
+        : '';
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('X-Robots-Tag', 'index, follow');
-      res.sendFile(path.join(distPath, 'index.html'));
+      if (html) {
+        res.send(html);
+      } else {
+        res.sendFile(path.join(distPath, 'index.html'));
+      }
     });
   }
 

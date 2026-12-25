@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://kovaipure.in/about-deep-cleaning-company-coimbatore</loc>
+    <loc>https://kovaipure.vercel.app/about-deep-cleaning-company-coimbatore</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://kovaipure.in/src/assets/images/cleaning_equipment_team_1797939718239.jpg</image:loc>
+      <image:loc>https://kovaipure.vercel.app/src/assets/images/cleaning_equipment_team_1797939718239.jpg</image:loc>
       <image:title>Eco-Friendly Deep Cleaning Equipment in Coimbatore</image:title>
     </image:image>
   </url>

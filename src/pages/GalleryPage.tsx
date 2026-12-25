@@ -6,7 +6,7 @@ import { SafeImage } from '../components/SafeImage';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoKeywordSection } from '../components/SeoKeywordSection';
-import { PAGE_SEO, ROUTES } from '../data/seoConfig';
+import { DEFAULT_SITE_ORIGIN, PAGE_SEO, ROUTES } from '../data/seoConfig';
 import { BEFORE_AFTER_CASES, GALLERY_ITEMS, type GalleryCategory } from '../data/siteData';
 
 const GALLERY_FILTERS: { id: GalleryCategory; label: string }[] = [
@@ -41,10 +41,7 @@ export function GalleryPage() {
           '@type': 'ImageObject',
           name: `${item.title} – ${item.locality}`,
           caption: item.alt,
-          contentUrl:
-            typeof window !== 'undefined'
-              ? `${window.location.origin}${item.image}`
-              : `https://kovaipure.in${item.image}`,
+          contentUrl: `${DEFAULT_SITE_ORIGIN}${item.image}`,
         })),
       },
     },
